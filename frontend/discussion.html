@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Discussion Forum</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="discussion.css">
+</head>
+
+<body>
+    <div class="navbar">
+
+    <div class="logo" id="discussionTitle">
+      Problem Discussion
+    </div>
+
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+
+        <a href="#" onclick="logoutUser(); return false;">
+            Logout
+        </a>
+    </div>
+
+</div>
+<div class="discussion-box">
+
+    <input type="text" id="title" placeholder="Discussion Title">
+
+    <textarea id="content"
+    placeholder="Write your discussion..."></textarea>
+
+    <button class="post-btn" onclick="postDiscussion()">
+    Post Discussion
+    </button>
+
+</div>
+<h2 class="section-title">
+    Discussion Threads
+</h2>
+
+<div id="discussionList"></div>
+
+<script>
+    if (!localStorage.getItem("userId")) {
+
+    window.location.href = "index.html";
+
+}
+const params = new URLSearchParams(window.location.search);
+
+const problemId = params.get("problemId");
+
+console.log("Problem ID:", problemId);
+
+function loadDiscussions() {
+
+    fetch(`http://127.0.0.1:5000/api/discussions/${problemId}`)
+    .then(response => response.json())
+    .then(data => {
+
+        console.log("Discussion Data:", data);
+
+        let output = "";
+
+        data.forEach(post => {
+
+
+        localStorage.getItem("userId");
+            const currentUserId =
+                localStorage.getItem("userId");
+
+            output += `
+            <div class="discussion-card">
+                <h2 class="discussion-title">
+    ${post.title}
+</h2>
+                <p class="discussion-content">
+${post.content}
+</p>
+<div class="reply-section">
+
+    <div id="replyList${post.discussion_id}">
+    </div>
+
+    <textarea
+        id="replyText${post.discussion_id}"
+        placeholder="Write a reply...">
+    </textarea>
+
+    <button
+        onclick="postReply(${post.discussion_id})">
+
+        Reply
+
+    </button>
+
+</div>
+
+                <div class="discussion-meta">
+
+    👤 ${post.name}
+
+    |
+
+    📅 ${new Date(post.created_at).toLocaleString()}
+
+</div>
+
+                <br><br>
+
+                ${
+                    post.user_id == currentUserId
+                    ?
+                    `<button
+class="delete-btn"
+onclick="deleteDiscussion(${post.discussion_id})">
+
+    Delete
+
+</button>`
+                    :
+                    ``
+                }
+
+            </div>
+            `;
+
+        });
+
+        document.getElementById("discussionList").innerHTML =
+        output;
+data.forEach(post => {
+
+    loadReplies(post.discussion_id);
+
+});
+        
+    })
+
+    .catch(error => {
+
+        console.log(error);
+
+    });
+
+}
+function postDiscussion() {
+
+    const title =
+        document.getElementById("title").value;
+
+    const content =
+        document.getElementById("content").value;
+
+    const userId = localStorage.getItem("userId");
+
+    console.log("Current User:", userId);
+    
+    if (!userId) {
+
+    alert("Please login first");
+    return;
+
+}
+
+if (title.trim() === "") {
+
+    alert("Enter Discussion Title");
+    return;
+
+}
+
+if (content.trim() === "") {
+
+    alert("Enter Discussion Content");
+    return;
+
+}
+
+    fetch("http://127.0.0.1:5000/api/discussions", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+    user_id: localStorage.getItem("userId"),
+    problem_id: problemId,
+    title: title,
+    content: content
+
+})
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        alert(data.message);
+
+        location.reload();
+
+    })
+
+    .catch(error => {
+        console.log(error);
+    });
+
+}
+
+function postReply(discussionId) {
+
+    const replyText =
+        document.getElementById(
+            `replyText${discussionId}`
+        ).value;
+
+    if(replyText.trim() === ""){
+
+        alert("Enter Reply");
+
+        return;
+
+    }
+
+    fetch(
+        "http://127.0.0.1:5000/api/discussionreply",
+        {
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                discussion_id: discussionId,
+
+                user_id:
+                    localStorage.getItem("userId"),
+
+                reply_text: replyText
+
+            })
+
+        }
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        alert(data.message);
+
+        loadDiscussions();
+
+    });
+
+}
+
+function loadReplies(discussionId){
+
+    fetch(
+        `http://127.0.0.1:5000/api/discussionreply/${discussionId}`
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        let output = "";
+
+        data.forEach(reply => {
+
+            output += `
+
+            <div class="reply-card">
+
+                <b>${reply.name}</b>
+
+                <p>
+                    ${reply.reply_text}
+                </p>
+
+            </div>
+
+            `;
+
+        });
+
+        document.getElementById(
+            `replyList${discussionId}`
+        ).innerHTML = output;
+
+    });
+
+}
+
+function deleteDiscussion(id) {
+
+    if (!confirm("Delete this discussion?")) {
+        return;
+    }
+
+    fetch(
+        `http://127.0.0.1:5000/api/discussions/${id}`,
+        {
+            method: "DELETE"
+        }
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        alert(data.message);
+
+        location.reload();
+
+    })
+
+    .catch(error => {
+
+        console.log(error);
+
+    });
+
+}
+loadDiscussions();
+
+// setInterval(() => {
+
+//     loadDiscussions();
+
+// }, 5000);
+document.addEventListener("keydown", function(event) {
+
+    if (event.ctrlKey && event.key === "Enter") {
+
+        postDiscussion();
+
+    }
+
+});
+function logoutUser(){
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+
+    window.location.href = "index.html";
+
+}
+</script>
+</body>
+</html>

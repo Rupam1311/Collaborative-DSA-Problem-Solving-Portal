@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Community Discussion</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="community.css">
+
+</head>
+
+<script>
+if (!localStorage.getItem("userId")) {
+
+    window.location.href = "index.html";
+
+}
+function postCommunity() {
+
+    const title =
+        document.getElementById("title").value;
+
+    const content =
+        document.getElementById("content").value;
+
+    const category =
+    document.getElementById("category").value;
+
+    const userId =
+        localStorage.getItem("userId");
+    
+    if (!userId) {
+
+        alert("Please login first");
+        return;
+
+    }
+
+    if (title.trim() === "") {
+
+        alert("Enter Discussion Title");
+        return;
+
+    }
+
+    if (content.trim() === "") {
+
+        alert("Enter Discussion Content");
+        return;
+
+    }
+
+    fetch("http://127.0.0.1:5000/api/community", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+    user_id: userId,
+    title: title,
+    category: category,
+    content: content
+
+})
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        alert(data.message);
+
+        location.reload();
+
+    })
+
+    .catch(error => {
+
+        console.log(error);
+
+    });
+
+}
+fetch("http://127.0.0.1:5000/api/community")
+
+.then(response => response.json())
+
+.then(data => {
+
+    document.getElementById("postCount").innerText =
+data.length;
+    let output = "";
+
+    data.forEach(post => {
+
+    console.log("POST DATA:", post);
+    console.log("TITLE:", post.title);
+    console.log("CONTENT:", post.content);
+
+
+        const currentUserId =
+            localStorage.getItem("userId");
+
+        output += `
+
+        <div class="community-post">
+
+    <div
+    class="category-badge"
+    data-category="${post.category}">
+    ${post.category}
+</div>
+
+<h2>${post.title}</h2>
+
+<p>${post.content}</p>
+<div class="reply-section">
+
+    <div id="communityReplyList${post.post_id}">
+    </div>
+
+    <textarea
+        id="communityReplyText${post.post_id}"
+        placeholder="Write a reply...">
+    </textarea>
+
+    <button
+        onclick="postCommunityReply(${post.post_id})">
+
+        Reply
+
+    </button>
+
+</div>
+
+<div class="post-meta">
+
+    <span>
+        👤 ${post.name}
+    </span>
+
+    <span>
+        🕒 ${new Date(post.created_at).toLocaleString()}
+    </span>
+
+</div>
+
+<br>
+            ${
+                post.user_id == currentUserId
+                ?
+                `<button onclick="deleteCommunity(${post.post_id})">
+                    Delete
+                 </button>`
+                :
+                ``
+            }
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("communityList").innerHTML =
+        output;
+    data.forEach(post => {
+
+    loadCommunityReplies(post.post_id);
+
+});
+
+})
+
+.catch(error => {
+
+    console.log(error);
+
+});
+function postCommunityReply(postId) {
+
+    const replyText =
+        document.getElementById(
+            `communityReplyText${postId}`
+        ).value;
+
+    if(replyText.trim() === ""){
+
+        alert("Enter Reply");
+
+        return;
+
+    }
+
+    fetch(
+        "http://127.0.0.1:5000/api/communityreply",
+        {
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                post_id: postId,
+
+                user_id:
+                    localStorage.getItem("userId"),
+
+                reply_text: replyText
+
+            })
+
+        }
+
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        alert(data.message);
+
+        location.reload();
+
+    });
+
+}
+
+function loadCommunityReplies(postId){
+
+    fetch(
+        `http://127.0.0.1:5000/api/communityreply/${postId}`
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        let output = "";
+
+        data.forEach(reply => {
+
+            output += `
+
+            <div class="reply-card">
+
+                <b>${reply.name}</b>
+
+                <p>
+                    ${reply.reply_text}
+                </p>
+
+            </div>
+
+            `;
+
+        });
+
+        document.getElementById(
+            `communityReplyList${postId}`
+        ).innerHTML = output;
+
+    });
+
+}
+
+function deleteCommunity(id) {
+
+    if (!confirm("Delete this post?")) {
+
+        return;
+
+    }
+
+    fetch(
+        `http://127.0.0.1:5000/api/community/${id}`,
+        {
+            method: "DELETE"
+        }
+    )
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        alert(data.message);
+
+        location.reload();
+
+    })
+
+    .catch(error => {
+
+        console.log(error);
+
+    });
+
+}
+document.addEventListener("keydown", function(event) {
+
+    if (event.ctrlKey && event.key === "Enter") {
+
+        postCommunity();
+
+    }
+
+});
+function logoutUser(){
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+
+    window.location.href = "index.html";
+
+}
+function searchCommunity() {
+
+    const searchValue =
+        document.getElementById("searchBox")
+        .value
+        .toLowerCase();
+
+    const discussions =
+        document.getElementsByClassName("community-post");
+
+    let visibleCount = 0;
+
+    for(let i = 0; i < discussions.length; i++) {
+
+        const text =
+            discussions[i].innerText.toLowerCase();
+
+        if(text.includes(searchValue)) {
+
+            discussions[i].style.display = "block";
+            visibleCount++;
+
+        } else {
+
+            discussions[i].style.display = "none";
+
+        }
+
+    }
+
+    document.getElementById("emptyMessage").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+function filterCommunity() {
+
+    const selectedCategory =
+        document.getElementById("filterCategory").value;
+
+    const discussions =
+        document.getElementsByClassName("community-post");
+
+    let visibleCount = 0;
+
+    for (let i = 0; i < discussions.length; i++) {
+
+        const badge =
+            discussions[i].querySelector(".category-badge");
+
+        if (!badge) continue;
+
+        const category =
+            badge.innerText.trim();
+
+        if (
+            selectedCategory === "all" ||
+            category === selectedCategory
+        ) {
+
+            discussions[i].style.display = "block";
+            visibleCount++;
+
+        } else {
+
+            discussions[i].style.display = "none";
+
+        }
+
+    }
+
+    document.getElementById("emptyMessage").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+</script>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">DSA Portal</div>
+
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="#" onclick="logoutUser(); return false;">
+            Logout
+        </a>
+    </div>
+</div>
+
+<div class="community-form">
+
+    <h2>Community Discussion Board</h2>
+
+    
+<select id="category">
+
+    <option value="General Discussion">
+        General Discussion
+    </option>
+
+    <option value="DSA Help">
+        DSA Help
+    </option>
+
+    <option value="Interview Preparation">
+        Interview Preparation
+    </option>
+
+    <option value="Resources">
+        Resources
+    </option>
+
+    <option value="Career Guidance">
+        Career Guidance
+    </option>
+
+</select>
+<input
+    type="text"
+    id="title"
+    placeholder="Discussion Title">
+
+<textarea
+    id="content"
+    placeholder="Write your discussion...">
+</textarea>
+
+    <button onclick="postCommunity()">
+        Post Discussion
+    </button>
+<br>
+
+
+
+</div>
+
+
+
+<div class="search-filter">
+
+    <input
+    type="text"
+    id="searchBox"
+    placeholder="🔍 Search Discussions..."
+    onkeyup="searchCommunity()">
+
+    <select
+    id="filterCategory"
+    onchange="filterCommunity()">
+
+    <option value="all">All Categories</option>
+
+    <option value="General Discussion">
+        General Discussion
+    </option>
+
+    <option value="DSA Help">
+        DSA Help
+    </option>
+
+    <option value="Interview Preparation">
+        Interview Preparation
+    </option>
+
+    <option value="Resources">
+        Resources
+    </option>
+
+    <option value="Career Guidance">
+        Career Guidance
+    </option>
+
+</select>
+</div>
+
+<div id="communityList"></div>
+<div id="emptyMessage" style="display:none;">
+    <div class="discussion-box">
+        <h2>📭 No Discussions Found</h2>
+        <p>Try another keyword or category.</p>
+    </div>
+</div>
+
+
+</div>
+</body>
+</html>
+<div class="community-stats">
+
+    <div class="stat-card">
+        <h2 id="postCount">0</h2>
+        <p>Total Posts</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="memberCount">0</h2>
+        <p>Community Members</p>
+    </div>
+</div>

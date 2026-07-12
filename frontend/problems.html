@@ -1,0 +1,127 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Problems</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div class="navbar">
+    <div class="logo">Problems Repository</div>
+
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+
+        <a href="#" onclick="logoutUser(); return false;">
+            Logout
+        </a>
+    </div>
+</div>
+
+
+
+
+<div class="table-container">
+
+    <input
+        type="text"
+        id="problemSearch"
+        placeholder="🔍 Search Problems..."
+        onkeyup="searchProblems()">
+
+   
+ <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Problem Title</th>
+                <th>Difficulty</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody id="problemBody">
+        </tbody>
+    </table>
+</div>
+<script>
+if (!localStorage.getItem("userId")) {
+
+    window.location.href = "index.html";
+
+}
+fetch("http://127.0.0.1:5000/api/problems")
+.then(response => response.json())
+.then(data => {
+
+    console.log(data);
+
+    const tbody = document.getElementById("problemBody");
+
+    data.forEach(problem => {
+
+        const row = `
+<tr>
+    <td>${problem.problem_id}</td>
+            <td>
+                <a href="problem-details.html?id=${problem.problem_id}">
+                ${problem.title}
+                </a>
+            </td>       
+            <td>
+    <span class="difficulty ${problem.difficulty.toLowerCase()}">
+        ${problem.difficulty}
+    </span>
+</td>
+            <td>${problem.description}</td>
+        </tr>
+        `;
+
+        tbody.innerHTML += row;
+
+    });
+
+})
+.catch(error => {
+    console.log(error);
+});
+function logoutUser(){
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+
+    window.location.href = "index.html";
+
+}
+function searchProblems() {
+
+    const search =
+        document.getElementById("problemSearch")
+        .value
+        .toLowerCase();
+
+    const rows =
+        document.querySelectorAll("#problemBody tr");
+
+    rows.forEach(row => {
+
+        const text =
+            row.innerText.toLowerCase();
+
+        row.style.display =
+            text.includes(search)
+            ? ""
+            : "none";
+
+    });
+
+}
+</script>
+</body>
+</html>

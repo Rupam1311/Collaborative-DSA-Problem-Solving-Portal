@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Problems List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Problems List</div>
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+    </div>
+</div>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Problem</th>
+    <th>Difficulty</th>
+</tr>
+</thead>
+
+<tbody id="problemTable"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+fetch("http://127.0.0.1:5000/api/problemslist")
+
+.then(response => response.json())
+
+.then(data => {
+
+    let output = "";
+
+    data.forEach(problem => {
+
+        output += `
+        <tr>
+            <td>${problem.problem_id}</td>
+            <td>${problem.title}</td>
+            <td>${problem.difficulty}</td>
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("problemTable").innerHTML =
+        output;
+
+});
+
+</script>
+
+</body>
+</html>

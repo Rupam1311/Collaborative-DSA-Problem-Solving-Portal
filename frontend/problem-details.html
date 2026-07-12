@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Problem Details</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Problem Details</div>
+    
+
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+
+        <a href="#" onclick="logoutUser(); return false;">
+            Logout
+        </a>
+    </div>
+</div>
+
+
+<div class="discussion-box">
+
+    <p class="problem-id">
+    Problem ID:
+    <span id="problemId"></span>
+</p>
+
+    <h2 id="title"></h2>
+
+<div id="difficulty" class="difficulty-badge"></div>
+
+<p id="description"></p>
+
+    <div class="detail-card">
+    <h3>💡 Approach</h3>
+    <p id="approach"></p>
+</div>
+
+<div class="detail-card">
+    <h3>⏱ Time Complexity</h3>
+    <p id="timeComplexity"></p>
+</div>
+
+<div class="detail-card">
+    <h3>💾 Space Complexity</h3>
+    <p id="spaceComplexity"></p>
+</div>
+
+   <a id="discussionLink"
+   class="discussion-btn"
+   href="#">
+   💬 Open Discussion
+</a>
+</div>
+
+<script>
+if (!localStorage.getItem("userId")) {
+
+    window.location.href = "index.html";
+
+}
+const params = new URLSearchParams(window.location.search);
+
+const problemId = params.get("id");
+
+fetch(`http://127.0.0.1:5000/api/problems/${problemId}`)
+.then(response => response.json())
+.then(problem => {
+
+    document.getElementById("title").innerText =
+        problem.title;
+
+    document.getElementById("difficulty").innerText =
+    "Difficulty: " + problem.difficulty;
+
+    document.getElementById("description").innerText =
+        problem.description;
+
+    document.getElementById("approach").innerText =
+        problem.approach;
+
+    document.getElementById("timeComplexity").innerText =
+        problem.time_complexity;
+
+    document.getElementById("spaceComplexity").innerText =
+        problem.space_complexity;
+
+    document.getElementById("discussionLink").href =
+    `discussion.html?problemId=${problem.problem_id}`;
+
+    document.getElementById("problemId").innerText =
+    problem.problem_id;
+
+    const difficultyBadge =
+    document.getElementById("difficulty");
+
+difficultyBadge.innerText =
+    problem.difficulty;
+
+difficultyBadge.className =
+    "difficulty-badge " +
+    problem.difficulty.toLowerCase();
+    
+})
+.catch(error => {
+    console.log(error);
+});
+function logoutUser(){
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+
+    window.location.href = "index.html";
+
+}
+</script>
+
+</body>
+</html>

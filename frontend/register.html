@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<script>
+function showPasswordHint(){
+
+    document.getElementById("passwordHint").style.display =
+    "block";
+
+}
+
+function hidePasswordHint(){
+
+    document.getElementById("passwordHint").style.display =
+    "none";
+
+}
+function togglePassword(){
+
+    const password =
+    document.getElementById("password");
+
+    if(password.type === "password"){
+
+        password.type = "text";
+
+    }
+    else{
+
+        password.type = "password";
+
+    }
+
+}
+
+function registerUser() {
+
+    const name = document.getElementById("name").value;
+
+    const email = document.getElementById("email").value;
+
+    const password = document.getElementById("password").value;
+
+const emailPattern =
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+if(name.trim() === ""){
+    document.getElementById("messageBox").innerHTML =
+    "❌ Enter your name";
+    return;
+}
+
+if(email.trim() === ""){
+    document.getElementById("messageBox").innerHTML =
+    "❌ Enter your email";
+    return;
+}
+
+if(!emailPattern.test(email)){
+
+    document.getElementById("messageBox").innerHTML =
+    "❌ Enter a valid email address";
+
+    return;
+}
+
+if(password.trim() === ""){
+
+    document.getElementById("messageBox").innerHTML =
+    "❌ Enter your password";
+
+    return;
+}
+
+if(password.length < 8){
+
+    document.getElementById("messageBox").innerHTML =
+    "❌ Password must be at least 8 characters";
+
+    return;
+}
+
+const strongPassword =
+/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$%^&*!]).{8,}$/;
+
+if(!strongPassword.test(password)){
+
+    document.getElementById("messageBox").innerHTML =
+    "❌ Password must contain uppercase, lowercase, number and special character";
+
+    return;
+}
+    fetch("http://127.0.0.1:5000/api/register", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            name,
+            email,
+            password
+        })
+
+    })
+    .then(response => response.json())
+    .then(data => {
+
+    if (data.success) {
+
+        document.getElementById("messageBox").innerHTML =
+        "✅ Registration Successful";
+
+        setTimeout(() => {
+
+            window.location.href = "login.html";
+
+        }, 1000);
+
+    } 
+    
+    else {
+
+        document.getElementById("messageBox").innerHTML =
+        "❌ Email already registered. Please use another email or login.";
+document.getElementById("name").value = "";
+
+document.getElementById("email").value = "";
+document.getElementById("password").value = "";
+
+document.getElementById("name").focus();
+        document.getElementById("email").focus();
+
+    }
+
+})
+   
+
+    .catch(error => {
+        console.log(error);
+    });
+
+}
+document.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+
+        registerUser();
+
+    }
+
+});
+function goHome(){
+
+    window.location.href = "index.html";
+
+}
+function clearMessage(){
+
+    document.getElementById("messageBox").innerHTML = "";
+
+}
+</script>
+<body>
+
+<div class="auth-container">
+
+<div class="close-btn" onclick="goHome()">✖</div>
+
+<h2>Create Account</h2>
+
+<div id="messageBox"></div>
+
+<input type="text" id="name" placeholder="Full Name" oninput="clearMessage()">
+
+<input type="email" id="email" placeholder="Email" oninput="clearMessage()">
+
+
+<div class="password-container">
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        oninput="clearMessage()"
+        onfocus="showPasswordHint()"
+        onblur="hidePasswordHint()">
+
+    
+        <span onclick="togglePassword()">
+    👁️
+</span>
+    
+
+</div>
+<div id="passwordHint" style="display:none;">
+    • At least 8 characters<br>
+    • One uppercase letter<br>
+    • One lowercase letter<br>
+    • One number<br>
+    • One special character
+</div>
+
+<button onclick="registerUser()">Register</button>
+
+<p id="message"></p>
+
+</div>
+
+</body>
+</html>

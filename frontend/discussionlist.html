@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Problem Discussions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        Problem Discussions
+    </div>
+
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+    </div>
+
+</div>
+
+<h2 class="section-title">
+    All Problem Discussions
+</h2>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+    <th>Discussion ID</th>
+    <th>Problem ID</th>
+    <th>Title</th>
+    <th>User ID</th>
+</tr>
+</thead>
+
+<tbody id="discussionBody"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+fetch("http://127.0.0.1:5000/api/discussionlist")
+
+.then(response => response.json())
+
+.then(data => {
+
+    let output = "";
+
+    data.forEach(discussion => {
+
+        output += `
+        <tr>
+
+            <td>${discussion.discussion_id}</td>
+
+            <td>${discussion.problem_id}</td>
+
+            <td>${discussion.title}</td>
+
+            <td>${discussion.user_id}</td>
+
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("discussionBody").innerHTML =
+        output;
+
+});
+
+</script>
+
+</body>
+</html>

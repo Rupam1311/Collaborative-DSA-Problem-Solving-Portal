@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Users</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        DSA Portal
+    </div>
+
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+    </div>
+
+</div>
+
+<h2 class="section-title">
+    Registered Users
+</h2>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+    <th>User ID</th>
+    <th>Name</th>
+    <th>Score</th>
+</tr>
+
+</thead>
+
+<tbody id="userBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+fetch("http://127.0.0.1:5000/api/userslist")
+
+.then(response => response.json())
+
+.then(data => {
+
+    let output = "";
+
+    data.forEach(user => {
+
+        output += `
+        <tr>
+            <td>${user.user_id}</td>
+            <td>${user.name}</td>
+            <td>${user.score}</td>
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("userBody").innerHTML =
+        output;
+
+})
+
+.catch(error => {
+
+    console.log(error);
+
+});
+
+</script>
+
+</body>
+</html>

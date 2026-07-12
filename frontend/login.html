@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css" >
+
+</head>
+
+<script>
+function togglePassword(){
+
+    const password =
+    document.getElementById("password");
+
+    if(password.type === "password"){
+
+        password.type = "text";
+
+    }
+
+    else{
+
+        password.type = "password";
+
+    }
+
+}
+
+function loginUser() {
+
+    const email = document.getElementById("email").value;
+
+    const password = document.getElementById("password").value;
+
+if(email.trim() === ""){
+    document.getElementById("messageBox").innerHTML =
+    "❌ Enter your email";
+    return;
+}
+
+if(password.trim() === ""){
+    document.getElementById("messageBox").innerHTML =
+    "❌ Enter your password";
+    return;
+}
+    console.log(email, password);
+
+    fetch("http://127.0.0.1:5000/api/login", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            email,
+            password
+        })
+
+    })
+    
+    .then(response => response.json())
+.then(data => {
+
+    if(data.success){
+
+        document.getElementById("messageBox").innerHTML =
+        "✅ Login Successful";
+
+        setTimeout(() => {
+
+        localStorage.setItem("userId", data.user_id);
+
+        localStorage.setItem("userName", data.name);
+
+        window.location.href = "dashboard.html";
+        }, 1000);
+
+    } else {
+document.getElementById("messageBox").innerHTML =
+        "❌ Invalid Email or Password";
+//        document.getElementById("messageBox").innerHTML =
+// document.getElementById("password").value = "";
+
+//     document.getElementById("password").focus();
+document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+
+    document.getElementById("email").focus();
+
+// data.message;
+    }
+
+})
+
+    .catch(error => {
+        console.log(error);
+    });
+
+}
+document.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+
+        loginUser();
+
+    }
+
+});
+function goHome(){
+
+    window.location.href = "index.html";
+
+}
+function clearMessage(){
+
+    document.getElementById("messageBox").innerHTML = "";
+
+}
+</script>
+
+<body>
+
+<div class="auth-container">
+
+<div class="close-btn" onclick="goHome()">✖</div>
+<h2>Login</h2>
+
+<div id="messageBox"></div>
+
+<input type="email" id="email" placeholder="Email" oninput="clearMessage()">
+
+<div class="password-container" oninput="clearMessage()">
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password">
+
+   <span onclick="togglePassword()">
+    👁️
+</span>
+
+</div>
+<button onclick="loginUser()">Login</button>
+
+</div>
+
+</body>
+</html>

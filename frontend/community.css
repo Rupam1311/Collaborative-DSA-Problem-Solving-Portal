@@ -1,0 +1,191 @@
+/* COMMUNITY PAGE ONLY */
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+    min-height:100vh;
+    /* font-family:'Segoe UI',sans-serif; */
+    color:white;
+    margin:0;
+}
+
+/* Navbar */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+}
+*{
+    box-sizing:border-box;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+}
+
+.menu a:hover{
+    color:#38bdf8;
+} 
+
+/* Post Form */
+
+.community-form{
+    width:75%;
+    max-width:850px;
+    margin:25px auto;
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+.community-form h2{
+    margin-bottom:20px;
+    color:#0f172a;
+}
+
+.community-form input,
+.community-form select,
+.community-form textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    box-sizing:border-box;
+}
+
+.community-form textarea{
+    height:110px;
+    resize:none;
+}
+
+.community-form button{
+    background:#06b6d4;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.community-form button:hover{
+    background:#0891b2;
+}
+
+/* Stats */
+
+.community-stats{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:20px auto;
+}
+
+.stat-card{
+    width:200px;
+    background:white;
+    color:black;
+    text-align:center;
+    padding:18px;
+    border-radius:15px;
+}
+
+.stat-card h2{
+    color:#06b6d4;
+}
+
+/* Search */
+
+.search-filter{
+    width:75%;
+    max-width:850px;
+    margin:20px auto;
+    display:flex;
+    gap:10px;
+}
+
+#searchBox{
+    flex:2;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+}
+
+#filterCategory{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+}
+
+/* Posts */
+
+.community-post{
+    width:75%;
+    max-width:850px;
+    margin:20px auto;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+.community-post h2{
+    color:#0f172a;
+    margin:10px 0;
+    font-size:22px;
+}
+
+.community-post p{
+    color:#334155;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+.category-badge{
+    display:inline-block;
+    background:#06b6d4;
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.post-meta{
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+    color:#64748b;
+    font-size:14px;
+}
+
+.community-post button{
+    margin-top:15px;
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.community-post button:hover{
+    background:#dc2626;
+}

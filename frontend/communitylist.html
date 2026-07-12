@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Community Discussions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        Community Discussions
+    </div>
+
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+    </div>
+
+</div>
+
+<h2 class="section-title">
+    All Community Posts
+</h2>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+    <th>Post ID</th>
+    <th>Category</th>
+    <th>Title</th>
+    <th>User</th>
+</tr>
+</thead>
+
+<tbody id="communityBody"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+fetch("http://127.0.0.1:5000/api/community")
+
+.then(response => response.json())
+
+.then(data => {
+
+    let output = "";
+
+    data.forEach(post => {
+
+        output += `
+        <tr>
+
+            <td>${post.post_id}</td>
+
+            <td>${post.category}</td>
+
+            <td>${post.title}</td>
+
+            <td>${post.name}</td>
+
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("communityBody").innerHTML =
+        output;
+
+});
+
+</script>
+
+</body>
+</html>

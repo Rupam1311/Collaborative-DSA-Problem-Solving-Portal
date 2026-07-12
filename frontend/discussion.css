@@ -1,0 +1,168 @@
+/* Discussion Form */
+
+.discussion-box{
+    width: 70%;
+    margin: 25px auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+}
+
+/* Form Inputs */
+
+.discussion-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #dbeafe;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:16px;
+    height:40px;
+    font-size:15px;
+}
+
+.discussion-box textarea{
+    width:100%;
+    height:80px;
+    padding:12px;
+    border:1px solid #dbeafe;
+    border-radius:10px;
+    resize:none;
+    font-size:16px;
+}
+
+/* Button */
+
+.post-btn{
+    margin-top:15px;
+    background:#06b6d4;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.post-btn:hover{
+    background:#0891b2;
+}
+
+/* Discussion Cards */
+
+.discussion-form{
+    width:70%;
+    margin:25px auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+}
+
+.discussion-card{
+    width:70%;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+}
+*{
+    box-sizing:border-box;
+}
+
+/* Title */
+
+.discussion-title{
+    color:#06b6d4;
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+/* Description */
+
+.discussion-content{
+    color:#334155;
+    font-size:16px;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+/* Meta */
+
+.discussion-meta{
+    color:#64748b;
+    margin-top:15px;
+    font-size:14px;
+}
+
+/* Delete */
+
+.delete-btn{
+    margin-top:15px;
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+/* Heading */
+
+.section-title{
+    text-align:center;
+    color:#38bdf8;
+    font-size:28px;
+    margin:30px 0;
+}
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+}
+
+.menu a:hover{
+    color:#38bdf8;
+} 
+#title{
+    height: 55px;
+    font-size: 18px;
+}
+
+#content{
+    height: 120px;
+    font-size: 16px;
+}
+.reply-section{
+    margin-top:20px;
+}
+
+.reply-card{
+    background:#f1f5f9;
+    padding:10px;
+    margin:10px 0;
+    border-radius:10px;
+    color:black;
+}
+
+.reply-section textarea{
+    width:100%;
+    height:70px;
+    margin-top:10px;
+}
+
+.reply-section button{
+    margin-top:10px;
+}

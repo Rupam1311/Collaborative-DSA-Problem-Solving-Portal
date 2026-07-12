@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+if (!localStorage.getItem("userId")) {
+
+    window.location.href = "index.html";
+
+}
+
+function loadDashboard() {
+
+    console.log("Dashboard Refreshing...");
+
+    fetch(`http://127.0.0.1:5000/api/dashboard?t=${Date.now()}`)
+    .then(response => response.json())
+    .then(data => {
+
+        document.getElementById("problemCount").innerText =
+    data.totalProblems;
+
+document.getElementById("problemDiscussionCount").innerText =
+    data.totalProblemDiscussions;
+
+document.getElementById("communityCount").innerText =
+    data.totalCommunityPosts;
+
+document.getElementById("userCount").innerText =
+    data.totalUsers;
+
+    })
+    .catch(error => {
+        console.log(error);
+    });
+
+}
+
+window.onload = function() {
+
+    document.getElementById("welcomeUser").innerText =
+        "Welcome, " + localStorage.getItem("userName");
+
+    loadDashboard();
+
+    setInterval(loadDashboard, 5000);
+
+}
+function logoutUser(){
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">DSA Portal</div>
+
+    <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+
+        <a href="#" onclick="logoutUser(); return false;">
+    Logout
+</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Collaborative DSA Problem-Solving Portal</h1>
+    <p>Practice • Discuss • Compete • Grow Together</p>
+    <h3 id="welcomeUser"></h3>
+</div>
+
+<div class="stats-grid">
+
+    <a href="problemslist.html" class="card-link">
+        <div class="stat-card">
+            <h2 id="problemCount">0</h2>
+            <p>Problems</p>
+        </div>
+    </a>
+
+    <a href="discussionlist.html" class="card-link">
+        <div class="stat-card">
+            <h2 id="problemDiscussionCount">0</h2>
+            <p>Problem Discussions</p>
+        </div>
+    </a>
+
+    <a href="communitylist.html" class="card-link">
+        <div class="stat-card">
+            <h2 id="communityCount">0</h2>
+            <p>Community Discussions</p>
+        </div>
+    </a>
+
+    <a href="users.html" class="card-link">
+        <div class="stat-card">
+            <h2 id="userCount">0</h2>
+            <p>Users</p>
+        </div>
+    </a>
+
+    <div class="stat-card">
+        <h2>🟢</h2>
+        <p>Database Connected</p>
+    </div>
+</div>
+
+<div class="dashboard-section">
+
+    <h2>Quick Overview</h2>
+
+    <p>
+        Welcome to the Collaborative DSA Portal.
+        Practice coding problems, participate in discussions,
+        interact with the community and track your progress.
+    </p>
+
+</div>
+
+<div class="footer">
+    © 2026 Collaborative DSA Problem Solving Portal
+</div>
+
+</body>
+</html>

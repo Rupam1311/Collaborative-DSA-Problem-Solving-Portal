@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Leaderboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+if (!localStorage.getItem("userId")) {
+
+    window.location.href = "index.html";
+
+}
+fetch("http://127.0.0.1:5000/api/leaderboard")
+.then(response => response.json())
+.then(data => {
+
+    let output = "";
+
+    const activeUsers =
+        data.filter(user => user.score > 0);
+
+    if(activeUsers.length === 0){
+
+        output = `
+        <tr>
+            <td colspan="3">
+                No leaderboard data available.
+            </td>
+        </tr>
+        `;
+
+        document.getElementById("leaderboardBody").innerHTML =
+        output;
+
+        return;
+    }
+
+    activeUsers.forEach((user, index) => {
+
+    let rank = index + 1;
+
+    if(rank === 1) rank = "🥇";
+    else if(rank === 2) rank = "🥈";
+    else if(rank === 3) rank = "🥉";
+
+    output += `
+    <tr>
+        <td>${rank}</td>
+        <td>${user.name}</td>
+        <td>${user.score}</td>
+    </tr>
+    `;
+
+});
+    document.getElementById("leaderboardBody").innerHTML = output;
+
+})
+.catch(error => {
+    console.log(error);
+});
+function logoutUser(){
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+
+    window.location.href = "index.html";
+
+}
+</script>
+<body>
+
+<div class="navbar">
+<div class="logo">Leaderboard</div>
+<div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="problems.html">Problems</a>
+        <a href="community.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+
+        <a href="#" onclick="logoutUser(); return false;">
+            Logout
+        </a>
+    </div>
+</div>
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Name</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+
+    <tbody id="leaderboardBody">
+
+    </tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>
